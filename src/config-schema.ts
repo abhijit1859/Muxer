@@ -3,7 +3,7 @@ import {z} from 'zod'
 
 const upstreamsSchema=z.object({
     id:z.string(),
-    url:z.string().url(),
+    url:z.string(),
 })
 
 const headerSchmea=z.object({
@@ -27,3 +27,5 @@ const serverSchema=z.object({
 export const rootConfigSchema=z.object({
     server:serverSchema
 })
+
+export type ConfigSchemaType=z.infer<typeof rootConfigSchema>

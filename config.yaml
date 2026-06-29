@@ -5,10 +5,10 @@ server:
    
   upstreams:
     - id: node1
-      url: http://localhost:8001
+      url: https://jsonplaceholder.typicode.com
 
     - id: node2
-      url: http://localhost:8002
+      url: localhost:8002
 
   headers:
       - key: x-forward-forward
@@ -28,3 +28,7 @@ server:
       upstreams: 
         - node2    
         
+
+    - path: /todos
+      upstreams:
+        - node1    
